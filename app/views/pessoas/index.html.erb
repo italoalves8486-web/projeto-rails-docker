@@ -1,0 +1,37 @@
+<div class="container mt-5">
+  <h1>Lista de Pessoas</h1>
+  <%= link_to "Nova Pessoa", new_pessoa_path, class: "btn btn-primary mb-3" %>
+
+  <table class="table table-striped">
+    <thead>
+      <tr>
+        <th>Nome</th>
+        <th>CPF</th>
+        <th>RG</th>
+        <th>Email</th>
+        <th>WhatsApp</th>
+        <th>Ações</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @pessoas.each do |pessoa| %>
+        <tr>
+          <td><%= pessoa.nome %></td>
+          <td><%= pessoa.cpf %></td>
+          <td><%= pessoa.rg %></td>
+          <td><%= pessoa.email %></td>
+          <td><%= pessoa.whatsapp %></td>
+          <td>
+            <%= link_to "Mostrar", pessoa_path(pessoa), class: "btn btn-info btn-sm" %>
+            <%= link_to "Editar", edit_pessoa_path(pessoa), class: "btn btn-warning btn-sm" %>
+            <%= link_to "Excluir", pessoa_path(pessoa),
+                        method: :delete,
+                        data: { confirm: "Tem certeza?" },
+                        class: "btn btn-danger btn-sm" %>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>
+

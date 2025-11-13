@@ -1,0 +1,21 @@
+default: &default
+  adapter: postgresql
+  encoding: unicode
+  host: db           # <-- deve ser o nome do serviço Postgres no docker-compose
+  username: postgres
+  password: password
+  pool: 5
+  port: 5432         # <-- porta interna do container, não a exposta no host
+
+development:
+  <<: *default
+  database: myapp_development
+
+test:
+  <<: *default
+  database: myapp_test
+
+production:
+  <<: *default
+  database: myapp_production
+

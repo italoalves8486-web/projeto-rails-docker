@@ -1,0 +1,17 @@
+<div class="container mt-5">
+  <h1>Detalhes da Pessoa</h1>
+
+  <ul class="list-group">
+    <li class="list-group-item"><strong>Nome:</strong> <%= @pessoa.nome %></li>
+    <li class="list-group-item"><strong>CPF:</strong> <%= @pessoa.cpf %></li>
+    <li class="list-group-item"><strong>RG:</strong> <%= @pessoa.rg %></li>
+    <li class="list-group-item"><strong>Email:</strong> <%= @pessoa.email %></li>
+    <li class="list-group-item"><strong>WhatsApp:</strong> <%= @pessoa.whatsapp %></li>
+  </ul>
+
+  <div class="mt-3">
+    <%= link_to "Editar", edit_pessoa_path(@pessoa), class: "btn btn-warning" %>
+    <%= link_to "Voltar", pessoas_path, class: "btn btn-secondary" %>
+  </div>
+</div>
+

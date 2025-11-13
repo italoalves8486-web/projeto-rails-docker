@@ -1,0 +1,26 @@
+services:
+  db:
+    image: postgres:18
+    container_name: rails_postgres
+    environment:
+      POSTGRES_PASSWORD: password
+      POSTGRES_USER: postgres
+      POSTGRES_DB: myapp_development
+    volumes:
+      - pgdata:/var/lib/postgresql
+    ports:
+      - "5431:5432"
+
+  web:
+    build: .
+    container_name: rails_app
+    command: bash -c "bundle install && rails db:migrate && rails s -b 0.0.0.0"
+    volumes:
+      - .:/app
+    ports:
+      - "3000:3000"
+    depends_on:
+      - db
+
+volumes:
+  pgdata:
